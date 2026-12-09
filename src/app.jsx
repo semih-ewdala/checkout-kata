@@ -2,9 +2,15 @@ import { BasketSummaryEnhanced } from './components/basket-summary/basket-summar
 
 export function App() {
   return (
-    <main>
-      <h1>Checkout</h1>
-      <BasketSummaryEnhanced />
-    </main>
+    <>
+      <header className="top-bar">
+        <span className="brand">checkout kata</span>
+        <span className="delivery-pill">Delivery</span>
+      </header>
+      <main className="page">
+        <h1>Checkout</h1>
+        <BasketSummaryEnhanced />
+      </main>
+    </>
   );
 }
