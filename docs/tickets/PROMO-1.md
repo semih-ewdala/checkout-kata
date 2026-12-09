@@ -14,6 +14,8 @@ As a customer, I want to apply a promo code at checkout so that I pay the discou
 
 ## API
 
+The promo API is already live (mocked in `src/api/promo-api.js`).
+
 `POST /baskets/{basketId}/promo` with `{ code }`
 
 | Response | Meaning |
@@ -23,3 +25,6 @@ As a customer, I want to apply a promo code at checkout so that I pay the discou
 | 409 | Code already applied to this basket |
 | 422 | Code expired |
 | 504 | Gateway timeout. The promo may or may not have been applied |
+
+`GET /baskets/current` returns the basket with the promo the server has applied:
+`promo: { code, percentage }`, or `promo: null` when there is none.

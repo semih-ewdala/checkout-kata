@@ -7,6 +7,7 @@ export const basketFixture = {
     { id: 'tiramisu', name: 'Tiramisu', pricePence: 329, quantity: 1 },
   ],
   deliveryFeePence: 199,
+  promo: null,
 };
 
 export const loadedBasketState = { basket: { status: 'loaded', data: basketFixture, error: null } };
