@@ -3,11 +3,13 @@ import createSagaMiddleware from 'redux-saga';
 import { all } from 'redux-saga/effects';
 import basketReducer from './logic/basket/ducks';
 import basketSaga from './logic/basket/sagas';
+import promoReducer from './logic/promo/ducks';
+import promoSaga from './logic/promo/sagas';
 
-const rootReducer = combineReducers({ basket: basketReducer });
+const rootReducer = combineReducers({ basket: basketReducer, promo: promoReducer });
 
 function* rootSaga() {
-  yield all([basketSaga()]);
+  yield all([basketSaga(), promoSaga()]);
 }
 
 /**

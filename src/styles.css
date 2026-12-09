@@ -127,6 +127,11 @@ form {
   color: #1c1c1c;
 }
 
+form label {
+  flex-basis: 100%;
+  font-weight: 800;
+}
+
 form input {
   flex: 1;
   min-width: 0;

@@ -24,6 +24,12 @@ export function BasketSummary({ status, items, totals }) {
         <dd>{formatPence(totals.subtotalPence)}</dd>
         <dt>Delivery</dt>
         <dd>{formatPence(totals.deliveryFeePence)}</dd>
+        {totals.discountPence > 0 && (
+          <>
+            <dt>Promo discount</dt>
+            <dd>-{formatPence(totals.discountPence)}</dd>
+          </>
+        )}
         <dt>Total</dt>
         <dd data-qa="basket-total">{formatPence(totals.totalPence)}</dd>
       </dl>

@@ -6,11 +6,18 @@ describe('selectTotals', () => {
     expect(selectTotals(loadedBasketState)).toEqual({
       subtotalPence: 2426,
       deliveryFeePence: 199,
-      totalPence: 2625,
+      discountPence: 0,
+      totalPence: 2624,
     });
   });
 
   it('keeps the same totals reference while the basket is unchanged', () => {
     expect(selectTotals(loadedBasketState)).toBe(selectTotals(loadedBasketState));
+  });
+
+  it('applies the promo percentage to the subtotal', () => {
+    const state = { ...loadedBasketState, promo: { status: 'applied', code: 'SAVE10', percentage: 10 } };
+
+    expect(selectTotals(state).discountPence).toBe(242);
   });
 });
