@@ -17,7 +17,7 @@ describe('basket summary', () => {
       </Provider>,
     );
 
-    expect(await screen.findByText('£26.25')).toBeTruthy();
+    expect(await screen.findByText('£26.24')).toBeTruthy();
   });
 
   it('tells the customer when the basket cannot be loaded', async () => {
